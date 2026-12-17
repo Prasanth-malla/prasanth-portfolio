@@ -1,279 +1,290 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Malla Prasanth - Portfolio</title>
-
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #f4f7fb;
-    color: #333;
-}
-
-/* HEADER */
-header {
-    background: linear-gradient(135deg, #1f4037, #99f2c8);
-    color: white;
-    text-align: center;
-    padding: 3rem 1rem;
-}
-
-header h1 { font-size: 2.8rem; }
-header p { font-size: 1.2rem; }
-
-/* NAVBAR */
-nav {
-    position: sticky;
-    top: 0;
-    background: #222;
-    padding: 1rem;
-    text-align: center;
-    z-index: 1000;
-}
-
-nav a {
-    color: #fff;
-    margin: 0 12px;
-    font-weight: 500;
-}
-
-nav a:hover { color: #00d4ff; }
-
-/* CONTAINER */
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 20px;
-}
-
-/* SECTION CARD */
-section {
-    background: #fff;
-    margin: 2rem 0;
-    padding: 2rem;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-    scroll-margin-top: 100px;
-}
-
-h2 {
-    color: #1f4037;
-    margin-bottom: 1rem;
-    border-left: 5px solid #00d4ff;
-    padding-left: 10px;
-}
-
-ul { margin-left: 20px; }
-
-li { margin-bottom: 8px; }
-
-/* PROJECT LIST */
-.projects li {
-    margin-bottom: 1.5rem;
-}
-
-/* LINKS */
-a {
-    color: #0077cc;
-    text-decoration: none;
-}
-a:hover { text-decoration: underline; }
-
-/* FOOTER */
-footer {
-    text-align: center;
-    padding: 1rem;
-    background: #222;
-    color: white;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-    nav a {
-        display: block;
-        margin: 8px 0;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Malla Prasanth - Computer Science graduate with experience in IT support, hardware troubleshooting, software development, and customer service.">
+  <meta name="keywords" content="Malla Prasanth, IT Support Engineer, System Engineer, Desktop Support, Hardware Support, Software Developer, Python, Java, SQL, Customer Service">
+  <meta name="author" content="Malla Prasanth">
+  <meta name="theme-color" content="#101827">
+  <title>Malla Prasanth | IT Support · Software · Customer Operations</title>
+  <style>
+    :root {
+      --bg: #0b1220; --panel: #121d30; --panel2: #17243a; --text: #eaf1fb;
+      --muted: #a9b8cc; --accent: #58d5c9; --accent2: #8bb8ff; --line: rgba(255,255,255,.11);
+      --shadow: 0 18px 50px rgba(0,0,0,.22); --radius: 18px;
     }
-}
-</style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { font-family: Inter, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #fff; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(11,18,32,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { color: var(--text); font-weight: 800; letter-spacing: .4px; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 18px; }
+    .navlinks a { color: var(--muted); font-size: .92rem; font-weight: 600; }
+    .navlinks a:hover { color: var(--accent); }
+    .hero { padding: 88px 0 68px; background: radial-gradient(circle at 85% 10%, rgba(88,213,201,.16), transparent 32%), radial-gradient(circle at 10% 80%, rgba(139,184,255,.13), transparent 35%); }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.5rem, 7vw, 4.8rem); line-height: 1.08; margin: 14px 0 18px; letter-spacing: -2px; }
+    .hero p.lead { max-width: 800px; color: var(--muted); font-size: 1.12rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 30px; }
+    .chip { border: 1px solid var(--line); background: rgba(255,255,255,.045); color: var(--text); padding: 7px 12px; border-radius: 999px; font-size: .88rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; font-weight: 750; border: 1px solid var(--accent); background: var(--accent); color: #09201f; }
+    .btn.secondary { color: var(--text); background: transparent; border-color: var(--line); }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    section { padding: 58px 0; }
+    .section-head { margin-bottom: 25px; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.25rem); margin-bottom: 7px; letter-spacing: -.5px; }
+    .section-head p, .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card { background: linear-gradient(160deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .card h3 { margin-bottom: 9px; font-size: 1.12rem; }
+    .card p, .card li { color: var(--muted); font-size: .96rem; }
+    .card ul { padding-left: 19px; margin-top: 10px; }
+    .tagrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .tag { color: #d8e8fa; background: rgba(139,184,255,.10); border: 1px solid rgba(139,184,255,.18); border-radius: 7px; padding: 4px 8px; font-size: .8rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .item { padding: 21px 0; border-bottom: 1px solid var(--line); }
+    .item:last-child { border-bottom: 0; }
+    .item h3 { font-size: 1.08rem; }
+    .meta { color: var(--accent2); font-size: .9rem; margin: 3px 0 8px; }
+    .item ul { padding-left: 20px; color: var(--muted); }
+    .skill-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 13px; }
+    .skill { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .skill strong { display: block; margin-bottom: 5px; }
+    .skill span { color: var(--muted); font-size: .94rem; }
+    .contact-box { background: linear-gradient(135deg, rgba(88,213,201,.12), rgba(139,184,255,.10)); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 17px; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); text-align: center; padding: 25px 0; font-size: .9rem; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr 1fr; } nav { align-items: flex-start; padding: 15px 0; flex-direction: column; } .navlinks { gap: 10px 15px; } }
+    @media (max-width: 580px) { .wrap { width: min(100% - 28px, 1120px); } .hero { padding: 62px 0 50px; } .grid, .two-col, .skill-list { grid-template-columns: 1fr; } section { padding: 43px 0; } }
+  </style>
 </head>
-
 <body>
+  <div class="topbar">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">MALLA PRASANTH</a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#opportunities">Career Areas</a><a href="#skills">Skills</a>
+        <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
 
-<header>
-    <h1>MALLA PRASANTH</h1>
-    <p>System Engineer | B.Tech Graduate | Problem Solver</p>
-</header>
+  <main>
+    <header class="hero" id="home">
+      <div class="wrap">
+        <div class="eyebrow">Open to opportunities · India</div>
+        <h1>Malla Prasanth</h1>
+        <p class="lead">Computer Science and Engineering graduate with professional experience in IT support and hardware troubleshooting, along with software development internships and customer-facing technical support experience.</p>
+        <div class="chips">
+          <span class="chip">IT Support & System Administration</span>
+          <span class="chip">Software Development</span>
+          <span class="chip">Hardware & Desktop Support</span>
+          <span class="chip">Customer Service & Operations</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="mailto:mallaprasanth1234@gmail.com">Contact Me</a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/prasanthmalla-softwareengineer/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+          <a class="btn secondary" href="https://github.com/Prasanth-malla" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </header>
 
-<nav>
-    <a href="#contact">Contact</a>
-    <a href="#summary">Summary</a>
-    <a href="#education">Education</a>
-    <a href="#skills">Skills</a>
-    <a href="#achievements">Achievements</a>
-    <a href="#strengths">Strengths</a>
-    <a href="#certifications">Certifications</a>
-    <a href="#projects">Projects</a>
-    <a href="#personal">Profiles</a>
-</nav>
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><h2>Professional Summary</h2><p>A practical mix of technical support, software knowledge and customer communication.</p></div>
+        <div class="card">
+          <p>I have experience supporting desktops, laptops, printers and Windows systems, diagnosing hardware and software issues, and assisting users with technical concerns. My technical foundation includes Python, Java, JavaScript, SQL and web development, supported by software development and testing internships and academic projects in AI/ML. I also bring customer interaction, issue explanation, follow-up and service coordination skills. I am interested in opportunities across IT Support, Desktop Support, System Engineering, Software Development, Customer Support and Operations.</p>
+        </div>
+      </div>
+    </section>
 
-<div class="container">
+    <section id="opportunities">
+      <div class="wrap">
+        <div class="section-head"><h2>Career Areas</h2><p>Roles I am interested in pursuing.</p></div>
+        <div class="grid">
+          <article class="card">
+            <h3>IT Support & System Administration</h3>
+            <p>Desktop support, system support, Windows administration, hardware/software troubleshooting and network connectivity support.</p>
+            <div class="tagrow"><span class="tag">IT Support Engineer</span><span class="tag">System Engineer</span><span class="tag">Desktop Support</span></div>
+          </article>
+          <article class="card">
+            <h3>Software Development</h3>
+            <p>Entry-level development opportunities involving programming, web technologies, databases, debugging and application support.</p>
+            <div class="tagrow"><span class="tag">Junior Developer</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Web Development</span></div>
+          </article>
+          <article class="card">
+            <h3>Customer Support & Operations</h3>
+            <p>Customer assistance, query resolution, service coordination, documentation, follow-up and process support.</p>
+            <div class="tagrow"><span class="tag">Customer Service</span><span class="tag">Technical Support</span><span class="tag">Process Associate</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="contact">
-<h2>Contact Information</h2>
-<p><strong>Mobile:</strong> +91 78939 13302</p>
-<p><strong>Email:</strong> mallaprasanth1234@gmail.com</p>
-<p><strong>Address:</strong> Anakapalli, India - 531001</p>
-</section>
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><h2>Skills</h2><p>Technical and transferable skills.</p></div>
+        <div class="skill-list">
+          <div class="skill"><strong>Hardware & IT Support</strong><span>Desktop/laptop troubleshooting, hardware diagnostics, Windows installation and troubleshooting, printer/scanner support, driver installation, BIOS/UEFI configuration, system maintenance and remote support.</span></div>
+          <div class="skill"><strong>Networking & Operating Systems</strong><span>Windows 10/11, LAN, Wi-Fi, DHCP, VPN and network troubleshooting.</span></div>
+          <div class="skill"><strong>Programming</strong><span>Python, Java, JavaScript and C.</span></div>
+          <div class="skill"><strong>Web Development</strong><span>HTML, CSS, PHP, React.js, Node.js and Express.js.</span></div>
+          <div class="skill"><strong>Databases & Tools</strong><span>SQL, MySQL, Google Firebase, GitHub, Visual Studio Code, Android Studio and Google Colab.</span></div>
+          <div class="skill"><strong>Customer & Workplace Skills</strong><span>Customer interaction, active listening, query resolution, service coordination, communication, teamwork, time management and problem-solving.</span></div>
+        </div>
+      </div>
+    </section>
 
-<section id="summary">
-<h2>Professional Summary</h2>
-<p>
-Computer Science graduate with professional experience as a System Engineer at Matrix Technologies, specializing in desktop and laptop support, hardware and software troubleshooting, Windows OS installation, printer configuration, and network support (LAN, Wi-Fi, DHCP, VPN). Skilled in Python, Java, JavaScript, SQL, and full-stack web development, with hands-on experience in AI/ML projects. Strong problem-solving and technical skills, seeking opportunities to contribute to IT Support, System Administration, or Software Development roles.
-</p>
-</section>
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head"><h2>Professional Experience & Internships</h2><p>Technical support, service and development experience.</p></div>
+        <div class="card">
+          <div class="item">
+            <h3>System Engineer — Matrix Technologies, Visakhapatnam</h3>
+            <div class="meta">July 2026 – November 2026</div>
+            <ul>
+              <li>Provided desktop and laptop hardware/software support, including Windows installation, configuration and troubleshooting.</li>
+              <li>Handled printer and scanner support and network troubleshooting involving LAN, Wi-Fi and DHCP.</li>
+              <li>Performed system maintenance, driver updates and remote technical support.</li>
+              <li>Interacted with users to understand technical issues and provide appropriate assistance.</li>
+              <li>Diagnosed laptop issues including no-power, no-boot, no-display and BIOS/UEFI-related problems.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Freelance Subject Matter Expert — Chegg & Course Hero (Remote)</h3>
+            <div class="meta">June 2023 – August 2024</div>
+            <ul>
+              <li>Worked on technical questions involving Data Structures and Algorithms, Programming, DBMS and System Design.</li>
+              <li>Explained complex computer science concepts in clear, structured language for learners.</li>
+              <li>Followed platform quality standards and submission guidelines.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Field Service Technician Intern — HP India Sales Pvt. Ltd., Visakhapatnam</h3>
+            <div class="meta">July 2025 – July 2026</div>
+            <ul>
+              <li>Diagnosed and serviced laptops, desktops and printers for customers.</li>
+              <li>Gained hands-on experience in hardware repair, software configuration and maintenance.</li>
+              <li>Developed customer communication, technical troubleshooting and service skills.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Full Stack Development Intern — InLighn Tech, Bengaluru</h3>
+            <div class="meta">January 2025 – March 2025</div>
+            <ul>
+              <li>Worked on dynamic web applications using front-end and back-end technologies.</li>
+              <li>Gained exposure to RESTful APIs, user interface development and application troubleshooting.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Software Testing Intern — Wyreflow Technologies, Bhopal</h3>
+            <div class="meta">October 2024 – November 2024</div>
+            <ul>
+              <li>Learned SDLC and STLC concepts, software testing techniques and database fundamentals.</li>
+              <li>Gained exposure to API testing and testing methodologies.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="education">
-<h2>Education</h2>
-<ul>
-<li><strong>B.Tech – ANITS (2020–2023)</strong><br>Computer Science and Engineering | CGPA: 8.2</li>
-<li><strong>Diploma – Govt Polytechnic, Anakapalli (2017–2020)</strong><br>Percentage: 92%</li>
-<li><strong>SSC – G.V.M.C High School (2016–2017)</strong><br>GPA: 8.8</li>
-</ul>
-</section>
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head"><h2>Projects</h2><p>Academic and practical software projects.</p></div>
+        <div class="grid">
+          <article class="card">
+            <h3>AI-Driven Smart College Assistance Chatbot</h3>
+            <p>Built a college assistance chatbot using NLP, TF-IDF, Logistic Regression and Streamlit. Supports text and voice interaction for college-related queries.</p>
+            <div class="tagrow"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Streamlit</span></div>
+          </article>
+          <article class="card">
+            <h3>Disease Diagnosis from Patient Records</h3>
+            <p>Developed a machine-learning application using patient symptoms and medical-record data to predict potential diseases.</p>
+            <div class="tagrow"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span></div>
+          </article>
+          <article class="card">
+            <h3>Intelligent Phishing URL Detection</h3>
+            <p>Created a machine-learning solution that analyses URL features and classifies websites as legitimate or potentially malicious.</p>
+            <div class="tagrow"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Scikit-learn</span></div>
+          </article>
+          <article class="card">
+            <h3>QuickAid — Android Application</h3>
+            <p>Developed an Android application to provide first-aid information and emergency assistance.</p>
+            <div class="tagrow"><span class="tag">Java</span><span class="tag">Android Studio</span></div>
+          </article>
+          <article class="card">
+            <h3>Techobite — Construction Website</h3>
+            <p>Built a website using JavaScript and Bootstrap for business website requirements.</p>
+            <div class="tagrow"><span class="tag">JavaScript</span><span class="tag">Bootstrap</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="skills">
-<h2>Technical Skills</h2>
-<p><strong>Programming:</strong> C, Python, Java</p>
-<p><strong>Databases:</strong> MySQL, Firebase</p>
-<p><strong>Web Development:</strong> HTML, CSS, JavaScript, PHP, React.js, Node.js, Express.js</p>
-<p><strong>Core Concepts:</strong> Operating Systems, Networking, Data Structures & Algorithms</p>
-<p><strong>Tools:</strong> Git, Streamlit</p>
-</section>
+    <section id="education">
+      <div class="wrap">
+        <div class="two-col">
+          <div>
+            <div class="section-head"><h2>Education</h2></div>
+            <div class="card">
+              <div class="item"><h3>B.Tech — Anil Neerukonda Institute of Technology and Sciences</h3><div class="meta">2020–2023 · Computer Science and Engineering</div><p>CGPA: 8.2</p></div>
+              <div class="item"><h3>Diploma — Govt. Polytechnic, Anakapalli</h3><div class="meta">2017–2020 · Computer Engineering</div><p>Percentage: 92%</p></div>
+              <div class="item"><h3>SSC — G.V.M.C High School, Anakapalli</h3><div class="meta">2016–2017</div><p>GPA: 8.8</p></div>
+            </div>
+          </div>
+          <div>
+            <div class="section-head"><h2>Certifications & Achievements</h2></div>
+            <div class="card">
+              <ul>
+                <li>Python — University of Michigan, Coursera.</li>
+                <li>AWS Cloud Computing — APSSDC.</li>
+                <li>Data Analytics Essentials — Cisco.</li>
+                <li>Career Essentials in Generative AI — Microsoft and LinkedIn.</li>
+                <li>Participated in NASSCOM Hackathon Competition.</li>
+                <li>Completed NCC 'A' Certificate.</li>
+                <li>Earned 5-star badges in Python and Problem Solving on HackerRank.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="achievements">
-<h2>Achievements</h2>
-<ul>
-<li>Participated in NASSCOM Hackathon Competition</li>
-<li>Completed NCC 'A' Certification</li>
-<li>5-Star HackerRank in Python & Problem Solving</li>
-</ul>
-</section>
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <div class="eyebrow">Let's connect</div>
+          <h2>Contact Malla Prasanth</h2>
+          <p class="muted">Open to suitable opportunities in IT Support, Desktop/Hardware Support, Software Development, Customer Support and Operations.</p>
+          <div class="contact-links">
+            <a href="mailto:mallaprasanth1234@gmail.com">mallaprasanth1234@gmail.com</a>
+            <a href="tel:+917893913302">+91 78939 13302</a>
+            <a href="https://www.linkedin.com/in/prasanthmalla-softwareengineer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Prasanth-malla" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.hackerrank.com/profile/cse_l07" target="_blank" rel="noopener noreferrer">HackerRank</a>
+          </div>
+          <p class="muted" style="margin-top:14px;">Anakapalli, Andhra Pradesh, India</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<section id="strengths">
-<h2>Strengths</h2>
-<ul>
-<li>Positive attitude</li>
-<li>Team work</li>
-<li>Time management</li>
-<li>Open minded</li>
-<li>Quick learner</li>
-</ul>
-</section>
-
-<section id="certifications">
-<h2>Certifications</h2>
-<ul>
-<li>Python – University of Michigan (Coursera)</li>
-<li>AWS Cloud Computing – APSSDC</li>
-<li>Data Analytics Essentials – Cisco</li>
-<li>Generative AI – Microsoft & LinkedIn</li>
-</ul>
-</section>
-
-
-<section id="projects" class="projects">
-<h2>Experience & Projects</h2>
-
-<ul>
-
-<li>
-<strong>System Engineer – Matrix Technologies, Visakhapatnam</strong>
-<ul>
-<li>Provided desktop/laptop hardware and software support, including Windows OS installation, configuration, and troubleshooting.</li>
-<li>Handled printer/scanner support and network troubleshooting, including LAN, Wi-Fi, DHCP, and VPN connectivity.</li>
-<li>Performed system maintenance, driver updates, and remote technical support to ensure smooth IT operations.</li>
-</ul>
-</li>
-
-<li>
-<strong>System Engineer Intern – HP India Sales Pvt. Ltd., Visakhapatnam</strong>
-<ul>
-<li>Diagnosed and resolved hardware and software issues.</li>
-<li>Performed system installation, configuration, and maintenance.</li>
-<li>Reduced downtime through efficient troubleshooting.</li>
-</ul>
-</li>
-
-<li>
-<strong>Internship at InLighn Tech, Bengaluru</strong>
-<ul>
-<li>Developed dynamic web applications with REST APIs.</li>
-<li>Improved UI/UX and system performance.</li>
-</ul>
-</li>
-
-<li>
-<strong>Internship at Wyreflow Technologies, Bhopal</strong>
-<ul>
-<li>Worked on SDLC and STLC processes.</li>
-<li>Performed API testing and database operations.</li>
-</ul>
-</li>
-
-<li>
-<strong>AI Chatbot using NLP</strong>
-<ul>
-<li>Built chatbot using TF-IDF, Logistic Regression, and Streamlit.</li>
-<li>Provides real-time responses using text and voice.</li>
-</ul>
-</li>
-
-<li>
-<strong>Disease Prediction System</strong>
-<ul>
-<li>Developed using Python, Pandas, NumPy, and Scikit-learn.</li>
-<li>Predicts diseases based on symptoms.</li>
-</ul>
-</li>
-
-<li>
-<strong>Phishing URL Detection System</strong>
-<ul>
-<li>Built an ML model to detect malicious URLs.</li>
-<li>Classifies URLs as safe or phishing in real time.</li>
-</ul>
-</li>
-
-</ul>
-</section>
-
-
-<section id="personal">
-<h2>Profiles & Personal Details</h2>
-<p><strong>DOB:</strong> 9 November 2001</p>
-<p><strong>Languages:</strong> English, Telugu</p>
-<p><strong>Hobbies:</strong> Coding, Chess, Cricket, Movies</p>
-
-<p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/prasanthmalla-softwareengineer/" target="_blank">View Profile</a></p>
-<p><strong>GitHub:</strong> <a href="https://github.com/Prasanth-malla" target="_blank">View Profile</a></p>
-<p><strong>HackerRank:</strong> <a href="https://www.hackerrank.com/profile/cse_l07" target="_blank">View Profile</a></p>
-</section>
-
-<section id="declaration">
-<h2>Declaration</h2>
-<p>I hereby declare that the above details are true to the best of my knowledge.</p>
-<p style="text-align:right;"><strong>(MALLA PRASANTH)</strong></p>
-</section>
-
-</div>
-
-<footer>
-<p>© 2026 Malla Prasanth</p>
-</footer>
-
+  <footer><div class="wrap">© <span id="year">2026</span> Malla Prasanth · Built with HTML and CSS</div></footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
+'''
+
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created {path} ({path.stat().st_size:,} bytes)")
